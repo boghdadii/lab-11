@@ -3,7 +3,13 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
+            <file>file:/C:/Users/melbo/Documents/GitHub/Lab-11/src/frontend/AdminGroupWindow.java</file>
+            <file>file:/C:/Users/melbo/Documents/GitHub/Lab-11/src/backend/entities/Message.java</file>
+            <file>file:/C:/Users/melbo/Documents/GitHub/Lab-11/src/backend/entities/NOTIFICATION.java</file>
             <file>file:/C:/Users/melbo/Documents/GitHub/Lab-11/src/frontend/WelcomeWindow.java</file>
+            <file>file:/C:/Users/melbo/Documents/GitHub/Lab-11/src/backend/entities/LIKE.java</file>
+            <file>file:/C:/Users/melbo/Documents/GitHub/Lab-11/src/backend/repository/LikeRepository.java</file>
+            <file>file:/C:/Users/melbo/Documents/GitHub/Lab-11/src/backend/entities/POST.java</file>
         </group>
     </open-files>
 </project-private>
