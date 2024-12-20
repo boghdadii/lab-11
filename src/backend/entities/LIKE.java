@@ -9,13 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class NotificationRepo {
+public class LIKE {
     private static NotificationRepo instance;
     private final List<Notification> notifications;
     private final File jsonFile;
     private final ObjectMapper objectMapper;
 
-    private NotificationRepo() {
+    private LIKE() {
         jsonFile = new File("notifications.json");
         objectMapper = new ObjectMapper();
         notifications = loadNotifications();
@@ -23,7 +23,7 @@ public class NotificationRepo {
 
     public static synchronized NotificationRepo getInstance() {
         if (instance == null) {
-            instance = new NotificationRepo();
+            instance = new LIKE();
         }
         return instance;
     }
