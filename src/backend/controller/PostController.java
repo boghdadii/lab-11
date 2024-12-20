@@ -1,72 +1,69 @@
-package backend.content;
+package backend.controller;
 
-import backend.objectMapper.ObjectMapperConfig;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.example.entity.*;
+import com.example.repository.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
+@RestController
+@RequestMapping("/posts")
+public class PostController {
+    @Autowired
+    private PostRepository postRepository;
 
-public class PostRepo {
-    private static final String POSTS_FILE = "posts.json";
-    private final ObjectMapper objectMapper;
-    private List<Post> posts;
+    @Autowired
+    private LikeRepository likeRepository;
 
-    public PostRepo() throws IOException {
-        this.objectMapper = ObjectMapperConfig.getConfiguredObjectMapper(); // Use the configured ObjectMapper
-        loadPosts();
-    }
+    @Autowired
+    private CommentRepository commentRepository;
 
-    // Load posts from JSON file
-    private void loadPosts() throws IOException {
-        File file = new File(POSTS_FILE);
-        if (file.exists()) {
-            posts = objectMapper.readValue(file, new TypeReference<List<Post>>() {});
-        } else {
-            posts = new ArrayList<>();
+    @Autowired
+    private NotificationRepository notificationRepository;
+
+    @PostMapping("/{postId}/like")
+    public ResponseEntity<String> likePost(@PathVariable Long postId, @RequestParam Long userId) {
+        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
+
+        // Check if the user already liked the post
+        if (likeRepository.existsByPostAndUser(postId, userId)) {
+            return ResponseEntity.badRequest().body("Already liked!");
         }
+
+        Like like = new Like();
+        like.setPost(post);
+        likeRepository.save(like);
+
+        post.setLikeCount(post.getLikeCount() + 1);
+        postRepository.save(post);
+
+        Notification notification = new Notification();
+        notification.setPost(post);
+        notification.setType("like");
+        notification.setUser(post.getUser());
+        notificationRepository.save(notification);
+
+        return ResponseEntity.ok("Post liked!");
     }
 
-    // Find posts by Author ID
-    public List<Post> findPostsByUserId(String userId) {
-        return posts.stream()
-                    .filter(post -> post.getAuthorID().equals(userId))
-                    .collect(Collectors.toList());
-    }
+    @PostMapping("/{postId}/comment")
+    public ResponseEntity<String> commentOnPost(@PathVariable Long postId, @RequestParam Long userId, @RequestBody String content) {
+        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
 
-    // Find a post by its ID
-    public Optional<Post> findById(String postId) {
-        return posts.stream()
-                    .filter(post -> post.getPostId().equals(postId))
-                    .findFirst();
-    }
+        Comment comment = new Comment();
+        comment.setPost(post);
+        comment.setContent(content);
+        commentRepository.save(comment);
 
-    // Save a new post to the repository
-    public void savePost(Post post) throws IOException {
-        posts.add(post);
-        savePostsToFile();
-    }
+        post.setCommentCount(post.getCommentCount() + 1);
+        postRepository.save(post);
 
-    // Save the updated posts list to the JSON file
-    private void savePostsToFile() throws IOException {
-        objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File(POSTS_FILE), posts);
-    }
+        Notification notification = new Notification();
+        notification.setPost(post);
+        notification.setType("comment");
+        notification.setUser(post.getUser());
+        notificationRepository.save(notification);
 
-    // Delete a post by its ID
-    public boolean deletePostById(String postId) throws IOException {
-        boolean removed = posts.removeIf(post -> post.getPostId().equals(postId));
-        if (removed) {
-            savePostsToFile(); // Update the file
-        }
-        return removed;
-    }
-
-    // Retrieve all posts
-    public List<Post> getAllPosts() {
-        return new ArrayList<>(posts);
+        return ResponseEntity.ok("Comment added!");
     }
 }

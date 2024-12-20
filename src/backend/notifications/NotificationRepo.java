@@ -59,35 +59,35 @@ public class NotificationRepo {
     // Fetch notifications by user ID
     public List<Notification> getNotificationsByUser(String userId) {
         return notifications.stream()
-                .filter(notification -> notification.getUserId().equals(userId))
+                .filter(notification -> NOTIFICATION.getUserId().equals(userId))
                 .collect(Collectors.toList());
     }
 
     // Fetch notifications by user ID and type
     public List<Notification> fetchByUserIdAndType(String userId, String type) {
         return notifications.stream()
-                .filter(notification -> notification.getUserId().equals(userId) && notification.getType().equalsIgnoreCase(type))
+                .filter(notification -> NOTIFICATION.getUserId().equals(userId) && NOTIFICATION.getType().equalsIgnoreCase(type))
                 .collect(Collectors.toList());
     }
 
     // Mark notifications as read for a user
     public void markNotificationsAsRead(String userId) {
         notifications.stream()
-                .filter(notification -> notification.getUserId().equals(userId))
-                .forEach(notification -> notification.setRead(true));
+                .filter(notification -> NOTIFICATION.getUserId().equals(userId))
+                .forEach(notification -> NOTIFICATION.setRead(true));
         saveNotifications();
     }
     public void removeNotificationBySender(String receiverId, String senderId, String type) {
         notifications.removeIf(notification -> 
-            notification.getUserId().equals(receiverId) && 
-            notification.getSenderId().equals(senderId) && 
-            notification.getType().equalsIgnoreCase(type)
+            NOTIFICATION.getUserId().equals(receiverId) && 
+            NOTIFICATION.getSenderId().equals(senderId) && 
+            NOTIFICATION.getType().equalsIgnoreCase(type)
         );
         saveNotifications(); // Save updated notifications to the JSON file
         System.out.println("Notification removed for receiver: " + receiverId + ", sender: " + senderId);
     }
     public void removeNotificationById(String notificationId) {
-        boolean removed = notifications.removeIf(notification -> notification.getId().equals(notificationId));
+        boolean removed = notifications.removeIf(notification -> NOTIFICATION.getId().equals(notificationId));
         if (removed) {
             saveNotifications(); // Persist changes to the JSON file
             System.out.println("Notification removed: " + notificationId);

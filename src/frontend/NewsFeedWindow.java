@@ -336,11 +336,11 @@ public class NewsFeedWindow extends javax.swing.JFrame {
                         JButton acceptButton = new JButton("Accept");
                         acceptButton.addActionListener(e -> {
                             try {
-                                friendService.acceptFriendRequest(loggedInUserId, notification.getSenderId());
+                                friendService.acceptFriendRequest(loggedInUserId, NOTIFICATION.getSenderId());
                             } catch (IOException ex) {
                                 Logger.getLogger(NewsFeedWindow.class.getName()).log(Level.SEVERE, null, ex);
                             }
-                            notificationService.removeNotification(notification.getId());
+                            notificationService.removeNotification(NOTIFICATION.getId());
                             JOptionPane.showMessageDialog(this, "Friend request accepted.");
                             refreshNotificationsPanel();
                         });
@@ -349,11 +349,11 @@ public class NewsFeedWindow extends javax.swing.JFrame {
                         JButton declineButton = new JButton("Decline");
                         declineButton.addActionListener(e -> {
                             try {
-                                friendService.declineFriendRequest(loggedInUserId, notification.getSenderId());
+                                friendService.declineFriendRequest(loggedInUserId, NOTIFICATION.getSenderId());
                             } catch (IOException ex) {
                                 Logger.getLogger(NewsFeedWindow.class.getName()).log(Level.SEVERE, null, ex);
                             }
-                            notificationService.removeNotification(notification.getId());
+                            notificationService.removeNotification(NOTIFICATION.getId());
                             JOptionPane.showMessageDialog(this, "Friend request declined.");
                             refreshNotificationsPanel();
                         });
@@ -363,7 +363,7 @@ public class NewsFeedWindow extends javax.swing.JFrame {
                     } else if ("NewPost".equals(notification.getType())) {
                         // View Button
                         JButton viewButton = new JButton("View");
-                        viewButton.addActionListener(e -> handleViewPost(notification));
+                        viewButton.addActionListener(e -> handleViewPost(NOTIFICATION));
                         notificationPanel.add(viewButton);
                     }
 
@@ -398,7 +398,7 @@ public class NewsFeedWindow extends javax.swing.JFrame {
 
         if (group != null) {
             Post post = group.getPosts().stream()
-                    .filter(p -> p.getPostId().equals(notification.getEntityId()))
+                    .filter(p -> p.getPostId().equals(NOTIFICATION.getEntityId()))
                     .findFirst()
                     .orElse(null);
 

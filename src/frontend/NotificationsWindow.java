@@ -75,10 +75,10 @@ public class NotificationsWindow extends JFrame {
                     JButton actionButton;
                     if ("FriendRequest".equals(notification.getType())) {
                         actionButton = new JButton("Respond");
-                        actionButton.addActionListener(e -> handleFriendRequest(notification));
+                        actionButton.addActionListener(e -> handleFriendRequest(NOTIFICATION));
                     } else {
                         actionButton = new JButton("View");
-                        actionButton.addActionListener(e -> handleGroupOrPostNotification(notification));
+                        actionButton.addActionListener(e -> handleGroupOrPostNotification(NOTIFICATION));
                     }
 
                     singleNotificationPanel.add(actionButton);

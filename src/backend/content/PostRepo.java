@@ -17,7 +17,7 @@ public class PostRepo {
     private List<Post> posts;
 
     public PostRepo() throws IOException {
-        this.objectMapper = ObjectMapperConfig.getConfiguredObjectMapper(); // Use the configured ObjectMapper
+    this.objectMapper = ObjectMapperConfig.getConfiguredObjectMapper(); // Use the configured ObjectMapper
         loadPosts();
     }
 
